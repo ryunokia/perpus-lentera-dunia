@@ -18,6 +18,7 @@ $routes->get('logout', 'AuthController::logout');
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('dashboard', 'DashboardController::index');
 
+
     // CRUD Categories
     $routes->get('categories', 'CategoryController::index');
     $routes->get('categories/create', 'CategoryController::create');
@@ -54,4 +55,5 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     // Manajemen Denda (Fines)
     $routes->get('fines', 'FineController::index');
     $routes->post('fines/pay/(:num)', 'FineController::pay/$1');
+
 });
