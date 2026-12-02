@@ -48,10 +48,12 @@ class AuthController extends BaseController
         }
 
         $userModel = new UserModel();
+        // KODE BENAR
         $user = $userModel->groupStart()
-                          ->where('email', $loginId)
-                          ->orWhere('nim', $loginId)
-                          ->first();
+                            ->where('email', $loginId)
+                            ->orWhere('nim', $loginId)
+                            ->groupEnd()
+                            ->first();
 
         // password_verify tetap dijalankan walau akun tidak ada,
         // supaya waktu respons tidak membocorkan keberadaan akun.
