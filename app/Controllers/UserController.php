@@ -33,7 +33,7 @@ class UserController extends BaseController
             'email'         => 'required|valid_email|is_unique[users.email]',
             'nim'           => 'required|is_unique[users.nim]',
             'kata_sandi'    => 'required|min_length[6]',
-            'jenis_anggota' => 'required|in_list[s1,s1_skripsi,s2,s2_skripsi]',
+            'jenis_anggota' => 'required|in_list[s1,s1_skripsi,s2,s2_tesis]',
             'peran'         => 'required|in_list[anggota,admin]',
         ];
 
