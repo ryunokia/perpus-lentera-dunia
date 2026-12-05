@@ -17,7 +17,8 @@ $routes->get('logout', 'AuthController::logout');
 // Protected Routes (Wajib Login)
 $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('dashboard', 'DashboardController::index');
-
+    $routes->get('beranda', static fn () => view('beranda'));
+    $routes->get('layanan', static fn () => view('layanan'));
 
     // CRUD Categories
     $routes->get('categories', 'CategoryController::index');
